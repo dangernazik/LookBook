@@ -1,10 +1,9 @@
 'use client'
-import { useState } from 'react'
+import { useState, useEffect, Suspense } from 'react'
 import { createClient } from '@/lib/supabase'
-import { useRouter } from 'next/navigation'
-import { useSearchParams } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 
-export default function LoginPage() {
+function LoginForm() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
@@ -13,7 +12,6 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false)
   const router = useRouter()
   const supabase = createClient()
-
   const searchParams = useSearchParams()
   const [isSignUp, setIsSignUp] = useState(searchParams.get('signup') === 'true')
 
@@ -93,27 +91,29 @@ export default function LoginPage() {
         </button>
 
         <p className="text-center text-sm text-gray-500 mt-4">
-  {isSignUp ? (
-    <>Вже є акаунт?{' '}
-      <span
-        className="text-black font-medium cursor-pointer hover:underline"
-        onClick={() => { setIsSignUp(false); setError('') }}
-      >
-        Увійти
-      </span>
-    </>
-  ) : (
-    <>Немає акаунту?{' '}
-      <span
-        className="text-black font-medium cursor-pointer hover:underline"
-        onClick={() => { setIsSignUp(true); setError('') }}
-      >
-        Зареєструватись
-      </span>
-    </>
-  )}
-</p>
+          {isSignUp ? (
+            <>Вже є акаунт?{' '}
+              <span className="text-black font-medium cursor-pointer hover:underline" onClick={() => { setIsSignUp(false); setError('') }}>
+                Увійти
+              </span>
+            </>
+          ) : (
+            <>Немає акаунту?{' '}
+              <span className="text-black font-medium cursor-pointer hover:underline" onClick={() => { setIsSignUp(true); setError('') }}>
+                Зареєструватись
+              </span>
+            </>
+          )}
+        </p>
       </div>
     </div>
+  )
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense>
+      <LoginForm />
+    </Suspense>
   )
 }
